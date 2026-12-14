@@ -9,6 +9,12 @@ A Claude Code plugin that checks a research manuscript for desk-rejection risks 
 
 It was built for papers in distributed systems, cloud computing, Kubernetes and scheduling, and privacy and security. Most of the tests apply to any field.
 
+## Video walkthrough
+
+[![How to Avoid Journal Desk Rejection: 97 Manuscript Checks with Claude Code](https://img.youtube.com/vi/7IzosKXl-xg/maxresdefault.jpg)](https://www.youtube.com/watch?v=7IzosKXl-xg)
+
+▶ [Watch on YouTube: How to Avoid Journal Desk Rejection | 97 Manuscript Checks with Claude Code](https://www.youtube.com/watch?v=7IzosKXl-xg)
+
 ## Install
 
 At the prompt of a Claude Code terminal session:
