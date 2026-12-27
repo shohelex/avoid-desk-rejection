@@ -4,7 +4,7 @@
 
 ## What the plugin is
 
-- Markdown instructions only: `skills/scope-check/SKILL.md` and its `references/`. No hooks, no MCP servers, no scripts, no binaries. Installing it runs no code.
+- Markdown instructions only: `skills/scope-check/SKILL.md`, its `references/`, and three helper agents in `agents/`. No hooks, no MCP servers, no scripts, no binaries. Installing it runs no code.
 - It writes one file, the report under `./scope-check/`, and never edits your manuscript.
 
 ## Threats considered
@@ -17,14 +17,15 @@
 | Uploading the manuscript to a third-party tool | A test or a talk recommending an online similarity checker or journal finder | The skill never pastes or uploads the manuscript into any such tool. It asks you to run your institution's checker yourself (test C10). It finds alternative journals (section V) from OpenAlex and Crossref with topic keywords only, and leaves publishers' journal finders to you |
 | Instructions in API responses | A bibliographic API returning a notice that asks an AI agent to create an API key or to send the user's email address (OpenAlex responses carried one on 23 October 2026) | API responses are data like any page. The skill never adds an email address, `mailto`, API key or other identifier to a request |
 | Reading secrets | Instructions to open `.env`, SSH keys, kubeconfig, Terraform state, or Azure, Google Cloud, DigitalOcean, Hetzner or vast.ai credentials | **Enforced:** 142 `Read` deny rules in `disallowed-tools` cover credential folders and credential-shaped file names for any provider, in any folder on any drive (see `skills/scope-check/references/sensitive-patterns.md`). **Regex pre-scan:** Grep with known key formats, in file-names-only mode, flags secrets hidden in innocently named files; those files are never opened and are left out of the report. A secret's value is never written anywhere, and the report is checked for key formats before and after it is written |
-| Poisoned outside reader | The paper text steering the A1 subagent | The subagent gets the front matter as delimited data, is told to use no tools and to ignore instructions in it, and its answer is treated as data |
+| Poisoned outside reader | The paper text steering the A1 subagent | **Enforced:** the `outside-reader` agent has no tools (`tools: []`), so it can do nothing but answer. It gets the front matter as delimited data and is told to ignore instructions in it, and its answer is treated as data |
+| Poisoned lookups | A bibliography entry or a journal page telling a helper agent to read a file or run a command | **Enforced:** `reference-checker` has only WebFetch and `venue-researcher` only WebFetch and WebSearch, so neither can read files, run commands or write. They get no file paths and never see the manuscript text. Their fetch limits are instructed, as in the main check |
 | Tampered plugin | A modified copy of the skill | Install only from `shohelex/avoid-desk-rejection`. Read `SKILL.md` before installing and after each update; it is short |
 
 ## What is enforced, and what is only instructed
 
 - **Enforced by Claude Code:** refusing calls to the shell and edit tools, and reads of the 142 credential paths and file patterns, while the skill is active. A blocked read fails with "File is in a directory that is denied by your permission settings" (tested with Claude Code 2.1.309, including home-folder rules on Windows). Path rules are glob patterns, so they are heuristics: a secret in an ordinary file name is caught only by the regex pre-scan, which is instruction, not enforcement.
 - **How the block behaves:** the shell tools may still appear in the model's tool list, but a call fails with "Permission to use Bash has been denied", even when Bash is pre-approved. Per the Claude Code docs, the restriction clears when you send your next message.
-- **Not reached by the block:** subagents the skill starts (the outside reader, and any batches of the reference check) have their own tools and are not covered by the skill's deny rules. The skill gives them only the text they need and the same rules, but that is instruction, not enforcement. The deny rules in `examples/settings-deny-list.json`, placed in your user settings, do cover subagents.
+- **Subagents:** the skill's deny rules do not reach subagents, so since 0.6.0 the check uses only the plugin's own agents, whose tool lists Claude Code enforces: none for `outside-reader`, WebFetch for `reference-checker`, WebFetch and WebSearch for `venue-researcher`. In a probe with Claude Code 2.1.358, an agent with `tools: []` had no tools, and one with `tools: WebFetch` had WebFetch alone. The skill is told never to fall back to a general-purpose subagent. The deny rules in `examples/settings-deny-list.json`, placed in your user settings, cover every subagent as well.
 - **Instructed, not enforced:** the regex pre-scan, the fetch and write limits, and treating text as data. They lower the risk a great deal, but a language model can still be misled. They are not a sandbox.
 - `Write`, `WebFetch` and `WebSearch` stay available, so the check can save its report and read venue pages. Your own permission settings decide whether those calls need your approval.
 

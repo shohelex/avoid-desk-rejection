@@ -1,6 +1,6 @@
 # Target journal requirements sheet
 
-Build this sheet for the target journal before running the tests. Use the journal the user named, or the journal the template names (SKILL.md step 2). Every value comes from that journal's own pages, opened in this run, in this order:
+The `venue-researcher` agent fills this sheet for the target journal while the other tests run (SKILL.md step 3); paste it the Rows table, columns 1–3. Use the journal the user named, or the journal the template names (SKILL.md step 2). Every value comes from that journal's own pages, opened in this run, in this order:
 
 1. The journal's guide for authors (or "submission guidelines", "information for authors") for the paper's article type.
 2. Its aims-and-scope page and its list of article types.
@@ -11,7 +11,7 @@ Build this sheet for the target journal before running the tests. Use the journa
 
 A value that none of these give is written **not stated**, with the pages searched. Never fill a row from memory or from another journal of the same publisher; publishers' journals differ in limits, reference styles and required statements.
 
-Then measure the manuscript against each row. Section J of `kit.md` turns the sheet into verdicts.
+Then measure the manuscript against each row yourself, using the fourth column; the agent never sees the manuscript. Section J of `kit.md` turns the sheet into verdicts.
 
 ## Rows
 
