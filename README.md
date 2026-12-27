@@ -95,7 +95,7 @@ The plugin is Markdown instructions only: one skill and three helper agents, wit
 
 ## What a run costs
 
-Since 0.6.0 the check batches its lookups: about 20 DOIs per request to Crossref, all arXiv IDs in one request, retraction notices in batches, and every candidate journal in one OpenAlex request. Only references with no DOI or arXiv ID still need a lookup each. The slow parts run in parallel in helper agents, so their raw results stay out of the main session. The helper agents run on the same model as your session, the one you picked with `/model`, so the whole check works at one quality level.
+Since 0.6.0 the check batches its lookups: about 20 DOIs per request to Crossref, all arXiv IDs in one request, retraction notices in batches, and every candidate journal in one OpenAlex request. Only references with no DOI or arXiv ID still need a lookup each. The slow parts run in parallel in helper agents, so their raw results stay out of the main session. The check and its helper agents all run on the model you picked with `/model`, and follow it when you switch. One step is outside the plugin's control: when Claude Code opens a web page, its own background model reads the page and passes back the answer. Your selected model then judges it.
 
 A full run on a long paper still takes several minutes and a fair amount of usage. Claude Code will ask before writes and fetches unless your settings pre-approve them.
 
